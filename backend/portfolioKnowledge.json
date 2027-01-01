@@ -1,0 +1,153 @@
+{
+  "owner": {
+    "name": "Duraisamy R",
+    "brand": "DURAI R",
+    "role": "AI & Data Science Student | Full-Stack Developer",
+    "academicYear": "2nd Year Undergraduate",
+    "location": "Coimbatore, Tamil Nadu, India",
+    "availability": "Open to AI internships, full-stack development opportunities, hackathons, and research collaborations",
+    "summary": "Duraisamy R is a B.Tech Artificial Intelligence & Data Science undergraduate at Sri Eshwar College of Engineering (2025–2029). He is passionate about building intelligent AI-powered applications, full-stack platforms, and innovative technology solutions that address real-world challenges."
+  },
+  "education": [
+    {
+      "degree": "B.Tech Artificial Intelligence & Data Science",
+      "institution": "Sri Eshwar College of Engineering",
+      "period": "2025–2029",
+      "academicYear": "2nd Year Undergraduate",
+      "cgpa": "7.95",
+      "location": "Coimbatore, Tamil Nadu, India"
+    },
+    {
+      "level": "HSLC",
+      "institution": "PalaniGounder Higher Secondary School",
+      "period": "2024–2025",
+      "score": "83.3%"
+    },
+    {
+      "level": "SSLC",
+      "institution": "PalaniAmmal Higher Secondary School",
+      "period": "2022–2023",
+      "score": "59.2%"
+    }
+  ],
+  "experience": [
+    {
+      "role": "Full Stack Development Intern",
+      "company": "SWYNEX Technologies",
+      "period": "19/11/2026 – 19/12/2026",
+      "description": "Completed a full-stack development internship building and integrating web application features."
+    }
+  ],
+  "projects": [
+    {
+      "id": "civic-bridge",
+      "name": "Civic Bridge AI",
+      "category": "AI & Governance",
+      "tagline": "AI-Powered Public Issue Reporting, Triage & Municipal Governance Platform",
+      "problem": "Municipal issue reporting often suffers from manual triage delays, duplicate submissions, lack of multilingual accessibility, and low visibility for citizens and city officers.",
+      "approach": "Built a unified citizen-to-officer platform combining GPS-tagged photo and multilingual voice reporting with automated CV/NLP severity scoring, duplicate detection, and department routing.",
+      "features": [
+        "Multimodal issue intake supporting GPS coordinates, uploaded photos, and multilingual voice input.",
+        "AI-based image validation, severity analysis, duplicate complaint clustering, and priority routing.",
+        "Interactive city hotspot mapping with OpenStreetMap for spatial tracking of recurring infrastructure issues.",
+        "Dedicated municipal admin dashboard for department assignment, real-time status updates, notifications, and AI resource estimation."
+      ],
+      "stack": ["React", "TypeScript", "FastAPI", "Python", "PostgreSQL", "OpenCV", "OpenStreetMap"],
+      "github": "https://github.com/Duraisamy-R7127/civic-bridge"
+    },
+    {
+      "id": "brief-ready",
+      "name": "BriefReady",
+      "category": "AI Productivity",
+      "tagline": "Turn Raw Project Ideas Into Structured Plans, Milestones & Team Delivery",
+      "problem": "Turning unstructured project ideas into clear requirements, milestones, risk checks, and team deliverables often stalls early execution and causes scope drift.",
+      "approach": "Engineered an AI-powered project planning workspace that analyzes raw briefs, breaks them into actionable milestones, tracks progress across stages, and keeps teams aligned.",
+      "features": [
+        "Automated AI brief parsing that converts unstructured notes into clear project roadmaps and deliverables.",
+        "Real-time task and status tracking across Active, Completed, In Progress, and Pending stages.",
+        "Smart planning workspace designed for fast team collaboration and reliable delivery.",
+        "Deployed live frontend on Vercel."
+      ],
+      "stack": ["React", "TypeScript", "FastAPI", "Python", "PostgreSQL", "AI Analysis", "Tailwind CSS"],
+      "github": "https://github.com/Duraisamy-R7127/BriefReady",
+      "liveDemo": "https://frontend-nine-mu-4qqgw8a4ly.vercel.app/"
+    },
+    {
+      "id": "hydrotwin-ai",
+      "name": "HydroTwin AI",
+      "category": "Geospatial & Vision",
+      "tagline": "AI Rooftop Rainwater Harvesting Assessment & 3D Digital Twin Platform",
+      "problem": "Estimating rooftop rainwater harvesting potential at scale requires accurate rooftop segmentation combined with GIS elevation, local rainfall patterns, and tank sizing math.",
+      "approach": "Developed an AI-driven geospatial assessment platform that pairs rooftop computer vision with GIS, live weather APIs, and 3D digital twin visualization to recommend optimal harvesting systems.",
+      "features": [
+        "Automated rooftop area detection using PyTorch computer vision and GIS spatial data.",
+        "Integrates live weather and rainfall APIs to forecast annual water-harvesting potential and groundwater recharge.",
+        "Recommends optimal storage tank sizing, filtration layout, ROI, water savings, and carbon-savings insights.",
+        "Interactive 3D Digital Twin building visualization for planning and municipal review."
+      ],
+      "stack": ["Computer Vision", "PyTorch", "GIS", "Three.js", "Weather APIs", "FastAPI", "React"],
+      "github": "https://github.com/Duraisamy-R7127/HydroTwin-AI"
+    }
+  ],
+  "skills": {
+    "programming": ["Python (88%)", "C++ (80%)", "C (80%)", "Java"],
+    "frontend": ["React (82%)", "TypeScript (82%)", "JavaScript (86%)", "HTML (86%)", "CSS (86%)", "Tailwind CSS"],
+    "backend": ["FastAPI (85%)", "Node.js (85%)", "REST APIs (85%)", "SQLAlchemy"],
+    "databases": ["PostgreSQL (82%)", "MongoDB (82%)", "Supabase (82%)"],
+    "aiMl": ["Artificial Intelligence (85%)", "Machine Learning (85%)", "Generative AI (83%)", "Computer Vision (83%)", "PyTorch", "OpenCV"],
+    "toolsAndConcepts": ["Git", "GitHub", "Canva", "Figma", "Data Structures & Algorithms (DSA)", "Object-Oriented Programming (OOPS)"]
+  },
+  "hackathons": [
+    {
+      "name": "Global Innovation Hackathon 2026 – Build for a Better Future",
+      "category": "Global Innovation Hackathon",
+      "status": "Shortlisted & Participated – Round 2",
+      "details": "Shortlisted for Round 2 and participated in the Global Innovation Hackathon 2026, demonstrating innovation, problem-solving, and technical development skills."
+    },
+    {
+      "name": "Geeks2Code",
+      "category": "Coding & Technical Hackathon",
+      "status": "Shortlisted & Participated – Round 2",
+      "details": "Shortlisted after the initial round and participated in Round 2, demonstrating coding proficiency, logical thinking, and technical problem-solving skills."
+    },
+    {
+      "name": "HackTheFuture Hackathon",
+      "category": "National Hackathon",
+      "status": "Round 2 Selected – In Progress",
+      "details": "Successfully qualified for Round 2 after the initial evaluation. Currently progressing through the next stage of the hackathon."
+    },
+    {
+      "name": "Innovation Hacks Global AI Hackathon '26 & SmartAithon '26",
+      "category": "Global AI Hackathon",
+      "status": "Participated",
+      "details": "Designed and submitted applied AI prototypes addressing civic governance and predictive intelligence challenges."
+    }
+  ],
+  "certifications": [
+    "C Programming Fundamentals — Infosys | SimpliLearn (2025)",
+    "Python Programming Fundamentals — SimpliLearn (2025)",
+    "Data Structures Fundamentals — SimpliLearn (2026)",
+    "Java Programming & Database Management System — Oracle Academy (2026)",
+    "10+ total certifications including OpenAI Academy & AWS Academy"
+  ],
+  "codingProfiles": {
+    "leetcode": "90+ problems solved (https://leetcode.com/u/Duraisamy0730/)",
+    "skillrack": "1000+ problems solved",
+    "codechef": "30+ problems solved",
+    "unstop": "https://unstop.com/u/durair96476",
+    "github": "https://github.com/Duraisamy-R7127"
+  },
+  "stats": {
+    "projectsBuilt": "3+",
+    "certificationsEarned": "10+",
+    "leetcodeSolved": "90+",
+    "hackathonsParticipated": "7+"
+  },
+  "contact": {
+    "email": "duraisamy.r2025aids@sece.ac.in",
+    "github": "https://github.com/Duraisamy-R7127",
+    "linkedin": "https://www.linkedin.com/in/duraisamy-r-820b88411",
+    "leetcode": "https://leetcode.com/u/Duraisamy0730/",
+    "unstop": "https://unstop.com/u/durair96476"
+  }
+}

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" role="img" aria-label="Project 1 thumbnail placeholder">
+  <defs>
+    <linearGradient id="p1bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#141824"/>
+      <stop offset="100%" stop-color="#0d1017"/>
+    </linearGradient>
+    <linearGradient id="p1acc" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#7c3aed"/>
+      <stop offset="100%" stop-color="#3b82f6"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#p1bg)"/>
+  <rect x="64" y="64" width="672" height="372" rx="16" fill="#181d2b" stroke="rgba(255,255,255,0.08)" stroke-width="2"/>
+  <rect x="96" y="96" width="180" height="16" rx="8" fill="url(#p1acc)" opacity="0.8"/>
+  <rect x="96" y="136" width="420" height="12" rx="6" fill="#334155"/>
+  <rect x="96" y="160" width="320" height="12" rx="6" fill="#1e293b"/>
+  <rect x="96" y="216" width="280" height="168" rx="12" fill="#121621" stroke="rgba(124,58,237,0.35)"/>
+  <rect x="400" y="216" width="304" height="76" rx="12" fill="#121621" stroke="rgba(59,130,246,0.35)"/>
+  <rect x="400" y="308" width="304" height="76" rx="12" fill="#121621" stroke="rgba(255,255,255,0.06)"/>
+  <text x="400" y="472" text-anchor="middle" fill="#64748b" font-family="Inter, system-ui, sans-serif" font-size="14">[PROJECT_1_IMAGE_PLACEHOLDER]</text>
+</svg>

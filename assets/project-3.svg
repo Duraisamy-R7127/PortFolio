@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" role="img" aria-label="Project 3 thumbnail placeholder">
+  <defs>
+    <linearGradient id="p3bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#151925"/>
+      <stop offset="100%" stop-color="#0c0f16"/>
+    </linearGradient>
+    <linearGradient id="p3acc" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#7c3aed"/>
+      <stop offset="100%" stop-color="#3b82f6"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#p3bg)"/>
+  <rect x="72" y="72" width="656" height="356" rx="16" fill="#171c29" stroke="rgba(255,255,255,0.08)" stroke-width="2"/>
+  <path d="M120 340 L240 240 L340 285 L480 165 L640 215" fill="none" stroke="url(#p3acc)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="240" cy="240" r="8" fill="#7c3aed"/>
+  <circle cx="340" cy="285" r="8" fill="#6366f1"/>
+  <circle cx="480" cy="165" r="8" fill="#3b82f6"/>
+  <text x="400" y="468" text-anchor="middle" fill="#64748b" font-family="Inter, system-ui, sans-serif" font-size="14">[PROJECT_3_IMAGE_PLACEHOLDER]</text>
+</svg>

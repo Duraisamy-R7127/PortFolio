@@ -40,6 +40,15 @@ const aiLimiter = rateLimit({
   }
 });
 
+app.get('/', (_req, res) => {
+  res.json({
+    success: true,
+    status: 'online',
+    service: 'Ask My AI Workbench API',
+    endpoints: ['/api/health', '/api/ai/ask', '/api/config/emailjs']
+  });
+});
+
 app.get('/api/health', (_req, res) => {
   res.json({
     success: true,

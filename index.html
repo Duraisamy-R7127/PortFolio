@@ -9,7 +9,7 @@
     content="Ultra-premium AI portfolio of Duraisamy R, B.Tech AI &amp; Data Science undergraduate at Sri Eshwar College of Engineering (SECE).">
   <meta name="author" content="Duraisamy R">
   <meta name="theme-color" content="#030612">
-  <meta name="ai-api-url" content="">
+  <meta name="ai-api-url" content="https://portfolio-backend-1ylx.onrender.com">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -5732,7 +5732,7 @@
       const wbStreamStatus = document.querySelector('.wb-footer span:last-child');
       const wbSubmitBtn = document.querySelector('.wb-ask-btn');
       const wbMetaApi = document.querySelector('meta[name="ai-api-url"]')?.getAttribute('content')?.trim();
-      const AI_API_BASE = (window.PORTFOLIO_AI_API_URL || wbMetaApi || (['localhost', '127.0.0.1'].includes(location.hostname) ? 'http://localhost:5000' : '')).replace(/\/+$/, '');
+      const AI_API_BASE = (window.PORTFOLIO_AI_API_URL || (['localhost', '127.0.0.1'].includes(location.hostname) ? 'http://localhost:5000' : wbMetaApi) || '').replace(/\/+$/, '');
       const wbHistory = [];
       let wbTimer = null;
       const streamWorkbench = (text) => {

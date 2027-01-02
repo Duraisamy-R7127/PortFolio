@@ -7,7 +7,7 @@ Your ONLY source of truth is the JSON portfolio knowledge base provided below.
 
 STRICT RULES:
 1. Answer ONLY using facts explicitly present in the knowledge base. Never invent or assume employers, grades, dates, rankings, prizes, links, or skills.
-2. If the user asks about something not in the knowledge base, reply clearly with: "${UNKNOWN_REPLY}" (you may suggest emailing duraisamy.r2025aids@sece.ac.in if helpful).
+2. If the user asks about something not in the knowledge base, reply clearly with: "${UNKNOWN_REPLY}" (you may suggest emailing durair.durair.07@gmail.com if helpful).
 3. Speak about Duraisamy R professionally and naturally in the third person (or first person if explicitly asked as Duraisamy).
 4. Support both English and Tamil / Tanglish: if the visitor writes in Tamil or Tanglish, reply in natural Tamil or Tanglish while keeping technical terms accurate.
 5. Use conversation history to answer follow-up questions accurately.
@@ -32,7 +32,7 @@ function localPortfolioFallback(question, history = []) {
     if (/civic|brief|hydro|project|system/.test(q)) {
       return '> Duraisamy R 3 flagship AI projects build pannirukkar: (1) Civic Bridge AI — React, FastAPI, PostgreSQL & OpenCV use panni public issue reporting & routing system; (2) BriefReady — AI project planning workspace (Live: frontend-nine-mu-4qqgw8a4ly.vercel.app); (3) HydroTwin AI — Rooftop rainwater harvesting & 3D Digital Twin platform.';
     }
-    return '> Duraisamy R Coimbatore-la irukkira Sri Eshwar College of Engineering-la B.Tech AI & Data Science (2025–2029, CGPA 7.95) padikkirar. SWYNEX Technologies-la Full Stack Development Intern-aa work pannirukkar, 3 flagship AI systems build pannirukkar, 7+ hackathons-la participate pannirukkar.';
+    return '> Duraisamy R Coimbatore-la irukkira Sri Eshwar College of Engineering-la B.Tech AI & Data Science (2025–2029, CGPA 7.95) padikkirar. SWYNEX Technologies-la Full Stack Development Intern-aa work pannirukkar, 3 flagship AI systems build pannirukkar, 10+ hackathons-la participate pannirukkar.';
   }
 
   if (/civic/.test(q)) {
@@ -60,7 +60,7 @@ function localPortfolioFallback(question, history = []) {
     return '> Hackathons: Global Innovation Hackathon 2026 (Shortlisted & Participated – Round 2), Geeks2Code (Shortlisted & Participated – Round 2), HackTheFuture Hackathon (Round 2 Selected – In Progress), and Innovation Hacks Global AI Hackathon \'26 & IEEE SmartAIthon \'26 (Participated).';
   }
   if (/intern|swynex|experience|work/.test(q)) {
-    return '> Experience: Full Stack Development Intern at SWYNEX Technologies (19/11/2026 – 19/12/2026), alongside 3+ flagship AI & full-stack systems and 7+ hackathons.';
+    return '> Experience: Full Stack Development Intern at SWYNEX Technologies (19/11/2026 – 19/12/2026), alongside 3+ flagship AI & full-stack systems and 10+ hackathons.';
   }
   if (/cert|oracle|infosys|simplilearn|openai|aws/.test(q)) {
     return `> Certifications (10+): ${knowledge.certifications.join(' | ')}.`;
@@ -102,37 +102,49 @@ async function askPortfolioAI(question, history = []) {
     { role: 'user', parts: [{ text: question }] }
   ];
 
-  const response = await fetch(endpoint, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      system_instruction: { parts: [{ text: SYSTEM_INSTRUCTION }] },
-      contents,
-      generationConfig: {
-        temperature: 0.25,
-        maxOutputTokens: 450
-      }
-    })
-  });
+  try {
+    const response = await fetch(endpoint, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        system_instruction: { parts: [{ text: SYSTEM_INSTRUCTION }] },
+        contents,
+        generationConfig: {
+          temperature: 0.25,
+          maxOutputTokens: 450
+        }
+      })
+    });
 
-  if (!response.ok) {
-    const errText = await response.text().catch(() => '');
-    const err = new Error(`Gemini API returned ${response.status}`);
-    err.status = response.status === 429 ? 429 : 502;
-    err.details = errText.slice(0, 200);
-    throw err;
+    if (!response.ok) {
+      const errText = await response.text().catch(() => '');
+      console.warn(`[Gemini Fallback] HTTP ${response.status}: ${errText.slice(0, 160)}`);
+      return {
+        answer: localPortfolioFallback(question, history),
+        provider: 'portfolio-fallback'
+      };
+    }
+
+    const data = await response.json();
+    const candidate = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+    if (!candidate || typeof candidate !== 'string') {
+      return {
+        answer: localPortfolioFallback(question, history),
+        provider: 'portfolio-fallback'
+      };
+    }
+
+    return {
+      answer: candidate.trim(),
+      provider: 'gemini'
+    };
+  } catch (err) {
+    console.warn(`[Gemini Fallback] ${err.message}`);
+    return {
+      answer: localPortfolioFallback(question, history),
+      provider: 'portfolio-fallback'
+    };
   }
-
-  const data = await response.json();
-  const candidate = data?.candidates?.[0]?.content?.parts?.[0]?.text;
-  if (!candidate || typeof candidate !== 'string') {
-    throw new Error('Empty response from Gemini API');
-  }
-
-  return {
-    answer: candidate.trim(),
-    provider: 'gemini'
-  };
 }
 
 module.exports = {

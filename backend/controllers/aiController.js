@@ -31,7 +31,7 @@ async function handleAsk(req, res) {
     const message =
       status === 429
         ? 'AI rate limit reached. Please wait a few seconds and try again.'
-        : 'Unable to reach the AI service right now. Please try again or email duraisamy.r2025aids@sece.ac.in.';
+        : 'Unable to reach the AI service right now. Please try again or email durair.durair.07@gmail.com.';
 
     console.error('[AI Controller Error]', err.message);
     return res.status(status).json({

@@ -103,7 +103,9 @@
     }
 
     body.menu-open,
-    body.modal-open {
+    body.modal-open,
+    html.intro-open,
+    body.intro-open {
       overflow: hidden;
     }
 
@@ -188,10 +190,16 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      padding: 22px 26px 28px;
+      padding: 20px 26px 24px;
       overflow-y: auto;
       overflow-x: clip;
       transition: opacity 0.6s var(--spring), transform 0.6s var(--spring), visibility 0.6s ease;
+    }
+
+    @media (min-width: 960px) {
+      .intro-portal {
+        overflow: hidden;
+      }
     }
 
     .intro-portal.is-hidden {
@@ -4605,7 +4613,7 @@
             <p>Building innovative solutions, participating in technical competitions, collaborative development and
               solving real-world problems.</p>
             <div class="pillar-footer">
-              <span class="pillar-tag">7+ Hackathons</span>
+              <span class="pillar-tag">10+ Hackathons</span>
               <span class="pillar-tag">Team Builds</span>
             </div>
           </article>
@@ -4640,7 +4648,7 @@
             <span class="metric-bar" aria-hidden="true"></span>
           </a>
           <a href="#timeline" class="metric-card glass-card reticle-card spotlight-card reveal" style="--stagger: 3">
-            <div class="metric-val" data-count="7" data-suffix="+">7+</div>
+            <div class="metric-val" data-count="10" data-suffix="+">10+</div>
             <div class="metric-lbl">HACKATHONS PARTICIPATED</div>
             <span class="metric-bar" aria-hidden="true"></span>
           </a>
@@ -5245,12 +5253,12 @@
               <p class="bento-text">Copy my email in one click or send a message directly through the console.</p>
               <div class="contact-list">
                 <div class="email-copy-row">
-                  <a href="mailto:duraisamy.r2025aids@sece.ac.in" class="contact-item">
+                  <a href="mailto:durair.durair.07@gmail.com" class="contact-item">
                     <div><span class="contact-label">Email</span><span
-                        class="contact-val">duraisamy.r2025aids@sece.ac.in</span></div>
+                        class="contact-val">durair.durair.07@gmail.com</span></div>
                   </a>
                   <button type="button" class="copy-btn" id="copy-email-btn"
-                    data-copy="duraisamy.r2025aids@sece.ac.in">Copy</button>
+                    data-copy="durair.durair.07@gmail.com">Copy</button>
                 </div>
                 <a href="https://www.linkedin.com/in/duraisamy-r-820b88411?utm_source=share_via&utm_content=profile&utm_medium=member_android"
                   target="_blank" rel="noopener noreferrer" class="contact-item">
@@ -5465,6 +5473,30 @@
 
   <script>
     (() => {
+      if ('scrollRestoration' in history) {
+        history.scrollRestoration = 'manual';
+      }
+      const forceScrollTop = () => {
+        try {
+          window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+        } catch (_) {
+          window.scrollTo(0, 0);
+        }
+      };
+      if (window.location.hash && history.replaceState) {
+        history.replaceState(null, '', window.location.pathname + window.location.search);
+      }
+      forceScrollTop();
+      window.addEventListener('DOMContentLoaded', forceScrollTop);
+      window.addEventListener('load', () => {
+        forceScrollTop();
+        requestAnimationFrame(forceScrollTop);
+      });
+      window.addEventListener('pageshow', forceScrollTop);
+      window.addEventListener('beforeunload', () => {
+        window.scrollTo(0, 0);
+      });
+
       const root = document.documentElement;
       const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       const hasFinePointer = window.matchMedia('(pointer: fine)').matches;
@@ -5474,8 +5506,24 @@
       const introSkip = document.getElementById('intro-skip');
       const introEnter = document.getElementById('intro-enter');
       const replayIntro = document.getElementById('replay-intro');
-      const hideIntro = () => { if (introPortal) introPortal.classList.add('is-hidden'); };
-      const showIntro = () => { if (introPortal) { introPortal.classList.remove('is-hidden'); window.scrollTo({ top: 0, behavior: 'smooth' }); } };
+      const hideIntro = () => {
+        if (introPortal) introPortal.classList.add('is-hidden');
+        document.documentElement.classList.remove('intro-open');
+        document.body.classList.remove('intro-open');
+        forceScrollTop();
+      };
+      const showIntro = () => {
+        if (introPortal) {
+          introPortal.classList.remove('is-hidden');
+          document.documentElement.classList.add('intro-open');
+          document.body.classList.add('intro-open');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      };
+      if (introPortal && !introPortal.classList.contains('is-hidden')) {
+        document.documentElement.classList.add('intro-open');
+        document.body.classList.add('intro-open');
+      }
       if (introSkip) introSkip.addEventListener('click', hideIntro);
       if (introEnter) introEnter.addEventListener('click', hideIntro);
       if (replayIntro) replayIntro.addEventListener('click', showIntro);
@@ -5756,10 +5804,10 @@
         if (/hack|geeks2code|hackthefuture|innovation|smartaithon|cert|intern|swynex|milestone/.test(q)) return wbResponses.milestones;
         if (/stack|python|react|fastapi|sql|postgres|supabase|skill|java|c\+\+/.test(q)) return wbResponses.stack;
         if (/mail|contact|hire|email|github|linkedin|leetcode|unstop/.test(q)) {
-          return '> Contact Duraisamy R — Email: duraisamy.r2025aids@sece.ac.in | GitHub: github.com/Duraisamy-R7127 | LinkedIn: linkedin.com/in/duraisamy-r-820b88411';
+          return '> Contact Duraisamy R — Email: durair.durair.07@gmail.com | GitHub: github.com/Duraisamy-R7127 | LinkedIn: linkedin.com/in/duraisamy-r-820b88411';
         }
         if (/about|who|yourself|duraisamy|educat|cgpa|college|sece/.test(q)) return wbResponses.identity;
-        return "> I don't have that information in my portfolio yet. Ask about Duraisamy R's profile, Civic Bridge AI, BriefReady, HydroTwin AI, stack, or hackathons — or email duraisamy.r2025aids@sece.ac.in.";
+        return "> I don't have that information in my portfolio yet. Ask about Duraisamy R's profile, Civic Bridge AI, BriefReady, HydroTwin AI, stack, or hackathons — or email durair.durair.07@gmail.com.";
       };
       wbBtns.forEach((btn) => {
         btn.addEventListener('click', () => {
@@ -5791,8 +5839,6 @@
               const data = await res.json().catch(() => null);
               if (res.ok && data && data.success && data.answer) {
                 answer = data.answer.startsWith('>') ? data.answer : `> ${data.answer}`;
-              } else if (data && data.error) {
-                answer = `> ${data.error}`;
               }
             } catch (_) {
               answer = '';
@@ -6227,7 +6273,7 @@
       const copyBtn = document.getElementById('copy-email-btn');
       if (copyBtn) {
         copyBtn.addEventListener('click', async () => {
-          const email = copyBtn.dataset.copy || 'duraisamy.r2025aids@sece.ac.in';
+          const email = copyBtn.dataset.copy || 'durair.durair.07@gmail.com';
           try { await navigator.clipboard.writeText(email); showToast('Email copied to clipboard'); }
           catch { showToast(`Email: ${email}`); }
         });
@@ -6322,7 +6368,7 @@
           try {
             const cfg = await resolveEmailJsConfig();
             if (!cfg) {
-              showToast('Email service is not configured yet. Please email duraisamy.r2025aids@sece.ac.in directly.');
+              showToast('Email service is not configured yet. Please email durair.durair.07@gmail.com directly.');
               return;
             }
 
@@ -6367,7 +6413,7 @@
             });
             showToast('Message delivered! Thank you for reaching out.');
           } catch (_) {
-            showToast('Failed to send message right now. Please try again or email duraisamy.r2025aids@sece.ac.in.');
+            showToast('Failed to send message right now. Please try again or email durair.durair.07@gmail.com.');
           } finally {
             isSendingContact = false;
             if (contactSubmitBtn) {

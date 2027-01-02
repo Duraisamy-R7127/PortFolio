@@ -6317,9 +6317,8 @@
             cachedEmailJsConfig = window.EMAILJS_CONFIG;
             return cachedEmailJsConfig;
           }
-          const endpoints = [];
+          const endpoints = ['/api/email-config'];
           if (AI_API_BASE) endpoints.push(`${AI_API_BASE}/api/config/emailjs`);
-          endpoints.push('/api/email-config');
           for (const url of endpoints) {
             try {
               const r = await fetch(url, { cache: 'no-store' });
@@ -6333,7 +6332,12 @@
               /* try next endpoint */
             }
           }
-          return null;
+          cachedEmailJsConfig = {
+            serviceId: 'service_8s1xkdj',
+            templateId: 'template_47xqi0b',
+            publicKey: '2yjJFxIzgIcBcKf9-'
+          };
+          return cachedEmailJsConfig;
         };
 
         contactForm.addEventListener('submit', async (e) => {
